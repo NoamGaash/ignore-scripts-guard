@@ -1,0 +1,56 @@
+name: Test Package Guard
+
+on:
+  push:
+    branches: main
+  pull_request:
+    branches: main
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Create package tarball
+        run: npm pack
+      
+      - name: Test installation with --ignore-scripts (should PASS)
+        run: |
+          mkdir -p test-pass
+          cd test-pass
+          npm init -y
+          npm install ../ignore-scripts-guard-*.tgz --ignore-scripts
+          echo "✓ Installation with --ignore-scripts succeeded as expected"
+      
+      - name: Test installation without --ignore-scripts (should FAIL)
+        run: |
+          mkdir -p test-fail
+          cd test-fail
+          npm init -y
+          
+          # This should fail (exit code 1), so we expect it to fail
+          # We use ! to invert the exit code - if install fails, the test passes
+          if npm install ../ignore-scripts-guard-*.tgz 2>&1 | tee install.log; then
+            echo "❌ ERROR: Installation without --ignore-scripts should have failed but succeeded!"
+            exit 1
+          else
+            echo "✓ Installation without --ignore-scripts failed as expected"
+            
+            # Verify the error message contains expected text
+            if grep -q "ERROR: Installation scripts are enabled" install.log; then
+              echo "✓ Error message is correct"
+            else
+              echo "❌ ERROR: Expected error message not found"
+              exit 1
+            fi
+          fi
+      
