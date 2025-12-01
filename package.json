@@ -1,0 +1,25 @@
+{
+  "name": "ignore-scripts-guard",
+  "version": "1.0.0",
+  "description": "A guard package that blocks installation when npm/yarn lifecycle scripts are enabled. Used to ensure repositories have scripts properly disabled.",
+  "scripts": {
+    "preinstall": "echo '\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nERROR: Installation scripts are enabled!\n\nThis package is designed to fail installation when lifecycle scripts are running.\nIt serves as a guard to ensure your repository has scripts properly disabled.\n\nFor Yarn Berry (v2+), add to .yarnrc.yml:\n  enableScripts: false\n\nFor npm, use:\n  npm install --ignore-scripts\n\nFor Yarn Classic (v1), use:\n  yarn install --ignore-scripts\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n'; exit 1",
+    "postinstall": "echo '\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nERROR: Installation scripts are enabled!\n\nThis package is designed to fail installation when lifecycle scripts are running.\nIt serves as a guard to ensure your repository has scripts properly disabled.\n\nFor Yarn Berry (v2+), add to .yarnrc.yml:\n  enableScripts: false\n\nFor npm, use:\n  npm install --ignore-scripts\n\nFor Yarn Classic (v1), use:\n  yarn install --ignore-scripts\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n'; exit 1"
+  },
+  "keywords": [
+    "guard",
+    "security",
+    "ignore-scripts",
+    "enableScripts",
+    "scripts",
+    "lifecycle",
+    "npm",
+    "yarn"
+  ],
+  "author": "Noam Gaash",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/noamgaash/ignore-scripts-guard"
+  }
+}
