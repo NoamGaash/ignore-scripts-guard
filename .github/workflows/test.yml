@@ -37,20 +37,20 @@ jobs:
           cd test-fail
           npm init -y
           
-          # This should fail (exit code 1), so we expect it to fail
-          # We use ! to invert the exit code - if install fails, the test passes
-          if npm install ../ignore-scripts-guard-*.tgz 2>&1 | tee install.log; then
-            echo "❌ ERROR: Installation without --ignore-scripts should have failed but succeeded!"
-            exit 1
-          else
-            echo "✓ Installation without --ignore-scripts failed as expected"
-            
-            # Verify the error message contains expected text
-            if grep -q "ERROR: Installation scripts are enabled" install.log; then
-              echo "✓ Error message is correct"
-            else
-              echo "❌ ERROR: Expected error message not found"
+            # Run install and capture exit code
+            npm install ../ignore-scripts-guard-*.tgz 2>&1 | tee install.log
+            INSTALL_EXIT_CODE=${PIPESTATUS[0]}
+            if [ "$INSTALL_EXIT_CODE" -eq 0 ]; then
+              echo "❌ ERROR: Installation without --ignore-scripts should have failed but succeeded!"
               exit 1
+            else
+              echo "✓ Installation without --ignore-scripts failed as expected (exit code: $INSTALL_EXIT_CODE)"
+              # Verify the error message contains expected text
+              if grep -q "ERROR: Installation scripts are enabled" install.log; then
+                echo "✓ Error message is correct"
+              else
+                echo "❌ ERROR: Expected error message not found"
+                exit 1
+              fi
             fi
-          fi
       
